@@ -31,8 +31,8 @@
         "locator": "Goldston, Lee, Schettler and Suriajaya, arXiv:2503.15449v4, abstract and section 3, equation (3.1). Formal Conjectures, Riemann Zeta Zeros, lines 152–156.",
         "path": "README.md",
         "prior_credit": "Goldston, Lee, Schettler and Suriajaya derive density one from the Pair Correlation Conjecture. Levent Alpöge and Ralph Furman, with the argument by Claude and the Lean formalization orchestrated by Eric Easley, prove unconditional lower bounds. The accounts by ainta and Thomas Lince improve the lower bound.",
-        "revision": "d9c8faec53d588249e19eb07705ce01860142f3e",
-        "sha256": "baedfda92935e50a32719fbdd32f92d48f2d0dc34f023733e7a544402ae9f69e"
+        "revision": "d60045c7b7e1359a04f1ebbc07623c6728b8b133",
+        "sha256": "cd9ccc1f647cfb74d0d7305cb71ed932298576d42a2b65b9540a0d57f8a535e2"
       },
       "state": "preparing",
       "target_digest": "a5d0c3a2dec7f404d0842505f2be2fe72ae0dca6a4a8d080284b950a8d147867"

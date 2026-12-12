@@ -24,6 +24,30 @@
           "value": "这一命题刻画多重零点按重数计的份额是否随截断高度增大而趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero height is excluded and a zero at the upper cutoff is included. At cutoffs with no zeros, the counts are zero and Lean's total real division supplies a value on that initial range.",
+        "correspondence": {
+          "conclusion": "The real quotient of the simple count by the multiplicity-weighted total tends to one as the real cutoff tends to positive infinity.",
+          "correspondence": "Each quoted clause matches the frozen Lean expression shown beside it. The English and Chinese statements agree on the same zeros, endpoint conventions, multiplicity and limiting claim. The fixed upstream open distinct-zero statement is equivalent by the deficit and window comparisons in the audit.",
+          "definitions": "At height T the common set has zeta zeros with real part in (0,1) and imaginary part in (0,T]. The total is the finite sum of their positive analytic orders and the simple count is the cardinality of the order-one subset.",
+          "hypotheses": "The problem is unconditional. Neither the Riemann Hypothesis nor the Pair Correlation Conjecture is an input to the Lean proposition.",
+          "reviewer": "site-review-aIcxUiH4qXjEWTR-BvAdTUNd-CGu-C3wp22jGhg8org",
+          "scope": "All eligible simple zeros in the strip contribute. The target leaves open the occurrence of multiple zeros of density zero and places no additional requirement on real part one half.",
+          "source_statement": "The abstract of Goldston, Lee, Schettler and Suriajaya, arXiv version 2503.15449v4, explicitly attributes asymptotic simplicity to Hugh L. Montgomery. Sections 2 and 3 give the nontrivial-zero convention and equation (3.1) gives the cumulative multiplicity count. Montgomery's 1973 paper, printed page 184 after equation (12), states that almost all zeros are simple as a consequence of his conjectural formulas."
+        },
+        "dependencies": "The correspondence uses the classical zeta zero conventions, the analytic-order interpretation for the holomorphic zeta function away from its pole, finite sets of zeros in bounded windows, and Mathlib's finite sum, set cardinality, and limit operations. The zero-counting asymptotic is used to compare windows. The comparison is a mathematical source audit.",
+        "domains": "The height parameter is real, the zeros are complex, multiplicities and counts are natural numbers, and the quotient and its limit are real.",
+        "evidence": {
+          "audit_sha256": "3ef24a7066bf3ff2ee3bd045eda131d0132258898f31364db51547cff04f0d76",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3513c586b5f49395cde5df4de56b06f1744fa41d3cd8c61c4e1f3ce39e740b53"
+        },
+        "nonvacuity": "By the Riemann–von Mangoldt asymptotic in Goldston et al., equation (3.7), N(T) is asymptotic to T log T divided by two pi, so the ratio is defined with positive denominator on the entire tail.",
+        "preparer": "site-publication-d60045c7b7e1359a04f1ebbc07623c6728b8b133",
+        "reviewer": "site-review-aIcxUiH4qXjEWTR-BvAdTUNd-CGu-C3wp22jGhg8org",
+        "source_sha256": "cd9ccc1f647cfb74d0d7305cb71ed932298576d42a2b65b9540a0d57f8a535e2",
+        "target_digest": "a5d0c3a2dec7f404d0842505f2be2fe72ae0dca6a4a8d080284b950a8d147867"
+      },
       "source": {
         "authors": [
           "Hugh L. Montgomery"
@@ -34,7 +58,7 @@
         "revision": "d60045c7b7e1359a04f1ebbc07623c6728b8b133",
         "sha256": "cd9ccc1f647cfb74d0d7305cb71ed932298576d42a2b65b9540a0d57f8a535e2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a5d0c3a2dec7f404d0842505f2be2fe72ae0dca6a4a8d080284b950a8d147867"
     }
   }

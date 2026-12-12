@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the nontrivial zeros $\\rho=\\beta+i\\gamma$ of the Riemann zeta function $\\zeta$",
+      "id": "riemann-zeta-zeros",
+      "lean_fragment": "{ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The nontrivial zeros lie in the critical strip $0<\\beta<1$.",
+      "id": "critical-strip",
+      "lean_fragment": "0 < ρ.re ∧ ρ.re < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $0<\\gamma\\le T$",
+      "id": "positive-height-cutoff",
+      "lean_fragment": "0 < ρ.im ∧ ρ.im ≤ T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "counting each zero with its multiplicity.",
+      "id": "multiplicity-weighted-total",
+      "lean_fragment": "finsum (fun ρ : ↥(zeros T) => analyticOrderNatAt riemannZeta ρ.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N_{\\mathrm{s}}(T)$ count the zeros in this range whose multiplicity is one.",
+      "id": "simple-zero-numerator",
+      "lean_fragment": "({ρ : ℂ | ρ ∈ zeros T ∧ analyticOrderAt riemannZeta ρ = 1} : Set ℂ).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The numerator counts simple zeros throughout this strip.",
+      "id": "simple-zeros-throughout-strip",
+      "lean_fragment": "ρ ∈ zeros T ∧ analyticOrderAt riemannZeta ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question is unconditional.",
+      "id": "unconditional-proposition",
+      "lean_fragment": "Filter.Tendsto (fun T : ℝ => (simpleCount T : ℝ) / (totalCount T : ℝ))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{T\\to+\\infty}\\frac{N_{\\mathrm{s}}(T)}{N(T)}=1?$$",
+      "id": "limit-one",
+      "lean_fragment": "Filter.Tendsto (fun T : ℝ => (simpleCount T : ℝ) / (totalCount T : ℝ))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d60045c7b7e1359a04f1ebbc07623c6728b8b133",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the cumulative density question directly. It uses the analytic order of each zero for the total and counts zeros of order one across the critical strip for the numerator.",
+      "credit": "Hugh L. Montgomery discussed asymptotic simplicity in his pair correlation paper. Goldston, Lee, Schettler and Suriajaya attribute the conjecture to him and derive a stronger density statement under the Pair Correlation Conjecture. Levent Alpöge and Ralph Furman verified the unconditional lower bound argument discovered by Claude, and Eric Easley orchestrated the accompanying Lean formalization. Thomas Lince and ainta gave further lower bounds.",
+      "motivation": "Counting zeros with multiplicity measures how much of the zeta zero distribution is contributed by repeated zeros. The question asks whether that share vanishes as the height grows.",
+      "statement": "Let $N(T)$ count the nontrivial zeros $\\rho=\\beta+i\\gamma$ of the Riemann zeta function $\\zeta$ with $0<\\gamma\\le T$, counting each zero with its multiplicity. Let $N_{\\mathrm{s}}(T)$ count the zeros in this range whose multiplicity is one. Is it true that\n$$\\lim_{T\\to+\\infty}\\frac{N_{\\mathrm{s}}(T)}{N(T)}=1?$$",
+      "title": "Asymptotic proportion of simple zeros of the Riemann zeta function"
+    },
+    "zh": {
+      "contribution": "Lean 目标直接表达累计计数的密度问题。分母按每个零点的解析阶数计数，分子统计整个临界带中解析阶数为一的零点。",
+      "credit": "Hugh L. Montgomery 在零点对关联论文中讨论了几乎所有零点都是单零点。Goldston、Lee、Schettler 与 Suriajaya 将这一猜想归于他，并在对关联猜想下推出更强的密度结论。Levent Alpöge 与 Ralph Furman 核验了 Claude 发现的无条件下界证明，Eric Easley 组织了相应的 Lean 形式化。Thomas Lince 与 ainta 各自改进了下界。",
+      "motivation": "按重数统计可以衡量多重零点在黎曼 ζ 函数零点总数中占多大份额。这个问题问的是，随着截断高度升高，这一份额是否趋于零。",
+      "statement": "设 $N(T)$ 为黎曼 ζ 函数 $\\zeta$ 满足 $0<\\gamma\\le T$ 的非平凡零点 $\\rho=\\beta+i\\gamma$ 按重数计的总数。设 $N_{\\mathrm{s}}(T)$ 为其中重数恰为一的零点个数。是否有\n$$\\lim_{T\\to+\\infty}\\frac{N_{\\mathrm{s}}(T)}{N(T)}=1?$$",
+      "title": "黎曼 ζ 函数单零点的渐近比例"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-193927-F059-AlmostAllRiemannZetaZerosAreSimple",
+  "review_scope": {
+    "boundary_cases": "Zero height is excluded and a zero at the upper cutoff is included. At cutoffs with no zeros, the counts are zero and Lean's total real division supplies a value on that initial range.",
+    "correspondence": {
+      "conclusion": "The real quotient of the simple count by the multiplicity-weighted total tends to one as the real cutoff tends to positive infinity.",
+      "correspondence": "Each quoted clause matches the frozen Lean expression shown beside it. The English and Chinese statements agree on the same zeros, endpoint conventions, multiplicity and limiting claim. The fixed upstream open distinct-zero statement is equivalent by the deficit and window comparisons in the audit.",
+      "definitions": "At height T the common set has zeta zeros with real part in (0,1) and imaginary part in (0,T]. The total is the finite sum of their positive analytic orders and the simple count is the cardinality of the order-one subset.",
+      "hypotheses": "The problem is unconditional. Neither the Riemann Hypothesis nor the Pair Correlation Conjecture is an input to the Lean proposition.",
+      "reviewer": "site-review-aIcxUiH4qXjEWTR-BvAdTUNd-CGu-C3wp22jGhg8org",
+      "scope": "All eligible simple zeros in the strip contribute. The target leaves open the occurrence of multiple zeros of density zero and places no additional requirement on real part one half.",
+      "source_statement": "The abstract of Goldston, Lee, Schettler and Suriajaya, arXiv version 2503.15449v4, explicitly attributes asymptotic simplicity to Hugh L. Montgomery. Sections 2 and 3 give the nontrivial-zero convention and equation (3.1) gives the cumulative multiplicity count. Montgomery's 1973 paper, printed page 184 after equation (12), states that almost all zeros are simple as a consequence of his conjectural formulas."
+    },
+    "dependencies": "The correspondence uses the classical zeta zero conventions, the analytic-order interpretation for the holomorphic zeta function away from its pole, finite sets of zeros in bounded windows, and Mathlib's finite sum, set cardinality, and limit operations. The zero-counting asymptotic is used to compare windows. The comparison is a mathematical source audit.",
+    "domains": "The height parameter is real, the zeros are complex, multiplicities and counts are natural numbers, and the quotient and its limit are real.",
+    "nonvacuity": "By the Riemann–von Mangoldt asymptotic in Goldston et al., equation (3.7), N(T) is asymptotic to T log T divided by two pi, so the ratio is defined with positive denominator on the entire tail.",
+    "preparer": "site-publication-d60045c7b7e1359a04f1ebbc07623c6728b8b133",
+    "reviewer": "site-review-aIcxUiH4qXjEWTR-BvAdTUNd-CGu-C3wp22jGhg8org",
+    "source_sha256": "cd9ccc1f647cfb74d0d7305cb71ed932298576d42a2b65b9540a0d57f8a535e2",
+    "target_digest": "a5d0c3a2dec7f404d0842505f2be2fe72ae0dca6a4a8d080284b950a8d147867"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hugh L. Montgomery"
+    ],
+    "locator": "Goldston, Lee, Schettler and Suriajaya, arXiv:2503.15449v4, abstract and section 3, equation (3.1). Formal Conjectures, Riemann Zeta Zeros, lines 152–156.",
+    "path": "README.md",
+    "prior_credit": "Goldston, Lee, Schettler and Suriajaya derive density one from the Pair Correlation Conjecture. Levent Alpöge and Ralph Furman, with the argument by Claude and the Lean formalization orchestrated by Eric Easley, prove unconditional lower bounds. The accounts by ainta and Thomas Lince improve the lower bound.",
+    "revision": "d60045c7b7e1359a04f1ebbc07623c6728b8b133",
+    "sha256": "cd9ccc1f647cfb74d0d7305cb71ed932298576d42a2b65b9540a0d57f8a535e2"
+  },
+  "source_digest": "cd9ccc1f647cfb74d0d7305cb71ed932298576d42a2b65b9540a0d57f8a535e2",
+  "sources": {
+    "README.md": {
+      "sha256": "cd9ccc1f647cfb74d0d7305cb71ed932298576d42a2b65b9540a0d57f8a535e2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let zeros (T : ℝ) : Set ℂ :=\n    {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}\n  let totalCount (T : ℝ) : ℕ :=\n    finsum (fun ρ : ↥(zeros T) => analyticOrderNatAt riemannZeta ρ.val)\n  let simpleCount (T : ℝ) : ℕ :=\n    ({ρ : ℂ | ρ ∈ zeros T ∧ analyticOrderAt riemannZeta ρ = 1} : Set ℂ).ncard\n  Filter.Tendsto (fun T : ℝ => (simpleCount T : ℝ) / (totalCount T : ℝ))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "a5d0c3a2dec7f404d0842505f2be2fe72ae0dca6a4a8d080284b950a8d147867"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Trivial zeros at the negative even integers are outside the strict strip. The pole at one is outside the strip and has imaginary part zero.",
+      "clause": "riemann-zeta-zeros",
+      "conclusion": "Every point counted in either count is a nontrivial zeta zero, and every such zero in the prescribed window belongs to that set.",
+      "definitions": "The complex real and imaginary projections recover beta and gamma from rho. The equality riemannZeta rho = 0 specifies a zero of the Riemann zeta function itself.",
+      "dependencies": "The source convention is in Goldston et al., sections 2 and 3. The corresponding Lean objects are Mathlib's riemannZeta and the complex component projections.",
+      "hypotheses": "A point must satisfy zeta vanishing and the strip and height inequalities to enter the common counting set.",
+      "nonvacuity": "The Riemann–von Mangoldt estimate in Goldston et al., equation (3.7), gives arbitrarily many positive-height nontrivial zeros.",
+      "quantifiers": "For each real cutoff T, the comprehension ranges over all complex numbers rho.",
+      "scope_and_credit": "The set uses the Riemann zeta function alone. The separate Dirichlet L-function declarations in the upstream file play no role.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real parts zero and one are excluded. The line of real part one half is contained in the strip.",
+      "clause": "critical-strip",
+      "conclusion": "The Lean real-part test gives exactly the open critical strip specified by the manuscript.",
+      "definitions": "The critical strip consists of complex points with real part strictly between zero and one.",
+      "dependencies": "Goldston et al., section 2, uses the same strip and distinguishes its critical-line and off-line components.",
+      "hypotheses": "There is no requirement that the real part equal one half.",
+      "nonvacuity": "The positive-height zeros counted by the Riemann–von Mangoldt estimate lie in this strip by the classical location of the nontrivial zeros.",
+      "quantifiers": "Both strict real-part inequalities apply to every zero before either count is formed.",
+      "scope_and_credit": "Both the proposed question and the upstream distinct-zero conjecture count zeros throughout the strip.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero whose height equals T contributes at T. Height zero and negative heights are excluded. At T at most zero the set is empty.",
+      "clause": "positive-height-cutoff",
+      "conclusion": "Both target counts use the interval (0,T], as in the manuscript and Goldston et al., equation (3.1).",
+      "definitions": "Height is the imaginary part gamma. The cutoffs define the cumulative interval open at zero and closed at T.",
+      "dependencies": "Goldston et al., section 3, specifies the right-hand value of N at an ordinate. The upstream nontrivialZeros uses the same lower-open and upper-closed convention for general endpoints.",
+      "hypotheses": "A zero must have strictly positive height and may have height equal to T.",
+      "nonvacuity": "Every positive-height zero enters at its own height and remains counted at larger cutoffs.",
+      "quantifiers": "The cutoff T ranges over the reals, and the height condition is tested for each candidate zero.",
+      "scope_and_credit": "The frozen window begins at zero. The upstream dyadic windows are related to this cumulative convention by the argument in source_completeness_argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty subtype contributes zero. Two different points with the same imaginary part have separate summands. A double zero contributes two.",
+      "clause": "multiplicity-weighted-total",
+      "conclusion": "The finite sum equals the total number of zeros counted with multiplicities, agreeing with the multiset count N(T) in equation (3.1).",
+      "definitions": "The summand is the natural analytic order of zeta at that point. At a zero of multiplicity m the contribution to the total is m.",
+      "dependencies": "The identity theorem on the connected complement of the pole, together with zeta being nonzero at two, rules out infinite analytic order. Isolation of zeros and a zero-free punctured neighborhood of the pole give finiteness in the bounded strip.",
+      "hypotheses": "Zeta is holomorphic at each point of the subtype and has finite positive analytic order there. The set of zeros in each bounded window is finite.",
+      "nonvacuity": "Finite positive orders make every nonempty window contribute a positive integer. The classical zero-counting estimate makes the denominator grow without bound.",
+      "quantifiers": "For each real cutoff the sum is indexed by each complex zero in the height-truncated subtype, with one index per point.",
+      "scope_and_credit": "The weighting is the convention of Goldston et al., section 3, and the convention of ZetaZeros.N in the fixed upstream file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a double zero the numerator remains unchanged while the denominator increases by two. Zeros at the upper endpoint are tested in the same way as interior zeros.",
+      "clause": "simple-zero-numerator",
+      "conclusion": "Each simple zero contributes one to N_s(T) and each multiple zero contributes zero to N_s(T).",
+      "definitions": "A simple zero is a zero at which zeta has analytic order one. Set.ncard counts each member of the filtered finite set once.",
+      "dependencies": "The finite analytic order agrees with the usual multiplicity in the zero's local holomorphic factorization. The English and Chinese manuscript statements both specify multiplicity exactly one.",
+      "hypotheses": "Membership requires both window membership and analytic order exactly one.",
+      "nonvacuity": "The numerator is a count of a finite subset of the zeros and lies between zero and the total count. The unconditional positive-proportion estimates cited in the manuscript also furnish simple zeros.",
+      "quantifiers": "For each real T the filter ranges over every member of the same zeros T used in the denominator.",
+      "scope_and_credit": "This numerator implements simplicity directly. The fixed upstream open theorem uses a distinct-zero numerator, whose density-one equivalence follows from the multiplicity inequalities in the completeness argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At real part one half a zero still requires order one. At any other real part strictly inside the strip, a zero of order one is also counted.",
+      "clause": "simple-zeros-throughout-strip",
+      "conclusion": "A simple off-line zero in the window contributes in exactly the same way as a simple zero on the critical line.",
+      "definitions": "The numerator is formed by intersecting the common zero set with the order-one condition.",
+      "dependencies": "The frozen zeros definition gives the strip. The fixed upstream definition ZetaZeros.Ns and theorem simple_prop_one_hundred additionally require the critical line and express the separate critical-line question.",
+      "hypotheses": "The only real-part restrictions are the two bounds inherited from zeros T.",
+      "nonvacuity": "Both counts are defined regardless of whether any off-line zeros exist.",
+      "quantifiers": "Every zero in the truncated strip is eligible for the order-one test.",
+      "scope_and_credit": "Goldston et al., Theorem 1, obtains density one for simple critical-line zeros under the Pair Correlation Conjecture. The cited critical-line lower bounds also concern a subcount of this numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication established under the Pair Correlation Conjecture establishes the ratio only under that conjectural premise.",
+      "clause": "unconditional-proposition",
+      "conclusion": "A proof or disproof of the closed proposition would decide the unconditional question in the frozen manuscript.",
+      "definitions": "The term directly asks for convergence of the real-valued ratio of the two locally defined counts.",
+      "dependencies": "The separation between the unconditional question and the conditional result is explicit in the abstract and Theorem 1 of arXiv:2503.15449v4.",
+      "hypotheses": "The declaration has no assumption of the Riemann Hypothesis, pair correlation, or critical-line confinement.",
+      "nonvacuity": "The unconditional Riemann–von Mangoldt count ensures that sufficiently large cutoffs have positive denominators.",
+      "quantifiers": "The declaration is a closed proposition. The asymptotic condition concerns all sufficiently large real cutoffs for each neighborhood of one.",
+      "scope_and_credit": "Montgomery discussed almost-all simplicity as a consequence of his conjectural pair-correlation formulas in 1973. Goldston, Lee, Schettler and Suriajaya explicitly attribute asymptotic simplicity to him in the abstract of their fixed fourth version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At early heights with empty counts Lean's real division is total with zero denominator and returns zero. Such cutoffs are outside the eventual range governing the limit.",
+      "clause": "limit-one",
+      "conclusion": "The ratio tends to one exactly when the multiplicity-weighted count of multiple zeros divided by N(T) tends to zero.",
+      "definitions": "The natural counts are cast to real numbers before division. Filter.atTop describes T tending to positive infinity and nhds (1 : ℝ) is the neighborhood filter of one.",
+      "dependencies": "The real division and filter conventions give the stated limit. Goldston et al., equation (3.7), gives the denominator growth, and the dyadic comparison uses the same asymptotic.",
+      "hypotheses": "Ordinary division by the count is applicable for all sufficiently large cutoffs because the total count tends to infinity.",
+      "nonvacuity": "The denominator grows on an unbounded tail, and even a single finite-height multiple zero may coexist with the limit. A sparse infinite set of multiple zeros is compatible if its total weighted contribution has density zero.",
+      "quantifiers": "For every positive real epsilon there is a real cutoff after which the ratio differs from one by less than epsilon at every real height.",
+      "scope_and_credit": "The limit asserts asymptotic simplicity. Universal simplicity would require order one at every nontrivial zero, a strictly stronger mathematical assertion than density one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3513c586b5f49395cde5df4de56b06f1744fa41d3cd8c61c4e1f3ce39e740b53",
+  "repository": "lean4human/L4H-20261212-193927-F059-AlmostAllRiemannZetaZerosAreSimple",
+  "reviewer_operation": "site-review-aIcxUiH4qXjEWTR-BvAdTUNd-CGu-C3wp22jGhg8org",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Goldston, Lee, Schettler and Suriajaya explicitly write in the abstract of arXiv:2503.15449v4 that Montgomery conjectured asymptotically one hundred percent simplicity. Montgomery's 1973 pair-correlation paper states on printed page 184 after equation (12) that either of his conjectural formulas implies that almost all zeros are simple. The frozen attribution cites the explicit retrospective source, and the saved origin year is the cited version's year. The conjectural implication in Montgomery's original discussion and the unconditional formulation of the frozen question are compatible. https://arxiv.org/pdf/2503.15449v4#page=1 https://dept.math.lsa.umich.edu/~hlm/paircor1.pdf#page=4\n\nSections 2 and 3 of Goldston et al. identify nontrivial zeros as zeros in the open critical strip and equation (3.1) counts the upper half-plane through T inclusive with multiplicity. Their equation (3.7) supplies eventual positivity and growth. The Lean target restricts exactly that set, sums one positive analytic order per distinct zero, and uses one count per point of order one. The quotient has its ordinary mathematical meaning on the entire tail. Its negation asks for failure of convergence to one and can equivalently be witnessed by a positive weighted multiple-zero share along arbitrarily large heights. A single multiple zero contradicts the separate universal statement and is compatible with the frozen asymptotic statement. https://arxiv.org/pdf/2503.15449v4#page=2\n\nThe fixed upstream open declaration riemannZeta.distinct_prop_one_hundred, lines 152–156, uses D = Nd, the count of distinct zeros, in the dyadic window (U,2U], against the multiplicity-weighted count N. For any common window write S for the count of simple zeros. A zero of multiplicity m at least two contributes m−1 to N−D and m to N−S, so summing gives 0 ≤ N−D ≤ N−S ≤ 2(N−D). Both deficits vanish as fractions of N together. Where the window is nonempty the displayed little-o witness bounds (N−D)/N, and conversely this deficit ratio provides a witness tending to zero when the distinct-zero share tends to one. An empty window has both counts zero and its inequality holds with a zero witness there. The separate upstream simple_prop_one_hundred uses a critical-line numerator and is outside the scope of the frozen question. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Paper/RiemannZetaZeros.lean#L152-L156\n\nTo pass from dyadic to cumulative density, take U large enough that the weighted simple-zero deficit in every dyadic window with lower endpoint at least U is at most epsilon times that window's count. Split (0,T] repeatedly at half its upper endpoint. The disjoint dyadic windows contribute at most epsilon N(T) altogether and the fixed-height remainder at most N(2U). Dividing by N(T) and then taking T to infinity gives a cumulative deficit share tending to zero. Conversely, the dyadic deficit is bounded by the cumulative deficit at 2T, and equation (3.7) gives N(2T)/(N(2T)−N(T)) tending to two. This gives dyadic density one from cumulative density one, including the same half-open endpoint convention used in the frozen target. https://arxiv.org/pdf/2503.15449v4#page=2\n\nThe same-revision administrative references put the attribution in origin and cite the open upstream declaration as open-as-of. Theorem 1 of Goldston et al. derives density one for simple critical-line zeros assuming the Pair Correlation Conjecture. Alpöge and Furman's Theorem A and its accompanying formalization, Ainta's Theorem 1.1 with its seven-point certificate, and Lince's registered four-point estimate all give unconditional lower bounds strictly below one. Bui and Heath-Brown give a lower bound of nineteen twenty-sevenths conditional on the Riemann Hypothesis. The unqualified references to these results are appropriate background for the open target. https://arxiv.org/html/2503.15449v4#Thmtheorem1 https://arxiv.org/pdf/2608.13637v2#page=1 https://github.com/ainta/zeta-simple-zeros/blob/040c5e899e658aed7b56a2a87f501798fe10761d/paper/riemann.pdf https://data.palomar-registry.org/entries/PALOMAR-2026-08-25-000005-v1.json https://arxiv.org/pdf/1302.5018v1#page=1\n\nThe decoded administrative statement and assumptions match the corresponding frozen sections in both languages. All six statement expressions and the one assumption expression in each language rendered with KaTeX 0.19.1 with strict parsing. The formula reading agrees with the Lean comparison of both cutoffs, the multiplicities, the numerator and the approaching height.",
+  "source_digest": "cd9ccc1f647cfb74d0d7305cb71ed932298576d42a2b65b9540a0d57f8a535e2",
+  "target_id": "proposition"
+}
